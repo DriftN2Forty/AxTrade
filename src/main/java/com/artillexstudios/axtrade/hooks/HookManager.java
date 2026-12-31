@@ -165,8 +165,6 @@ public class HookManager {
 
     @SuppressWarnings("unused")
     public static void registerCurrencyHook(@NotNull Plugin plugin, @NotNull CurrencyHook currencyHook) {
-        currency.add(currencyHook);
-
         Section section = HOOKS.getSection("currencies." + currencyHook.getName());
         if (section == null) {
             section = HOOKS.getBackingDocument().createSection("currencies." + currencyHook.getName());
@@ -175,6 +173,9 @@ public class HookManager {
             section.set("tax", 0);
             HOOKS.save();
         }
+
+        currencyHook.setup();
+        currency.add(currencyHook);
 
         Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#33FF33[AxTrade] Hooked into " + plugin.getName() + "! Note: Check the currencies.yml for settings!"));
     }
